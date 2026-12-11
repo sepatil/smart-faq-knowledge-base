@@ -68,3 +68,4 @@ function sfkb_initialize_plugin() {
 }
 
 sfkb_initialize_plugin();
+?>
