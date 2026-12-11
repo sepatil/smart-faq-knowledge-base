@@ -1,0 +1,91 @@
+/* FAQ Meta Box */
+
+.sfkb-meta-box {
+  padding: 4px 0;
+}
+
+.sfkb-meta-field {
+  margin-bottom: 18px;
+}
+
+.sfkb-meta-label {
+  display: block;
+  margin-bottom: 9px;
+  line-height: 1.5;
+}
+
+.sfkb-meta-label input[type="checkbox"] {
+  margin-right: 6px;
+}
+
+.sfkb-meta-field .description {
+  margin: 7px 0 0;
+  color: #646970;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sfkb-meta-field input[type="number"] {
+  width: 100%;
+  max-width: 140px;
+}
+
+.sfkb-meta-field select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.sfkb-meta-box hr {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid #e2e4e7;
+}
+
+/* Admin Status Labels */
+
+.sfkb-admin-status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.sfkb-status-featured {
+  background: #fff2cc;
+  color: #946200;
+}
+
+.sfkb-status-enabled {
+  background: #e5f5ea;
+  color: #16733b;
+}
+
+.sfkb-status-hidden {
+  background: #fce8e8;
+  color: #b42318;
+}
+
+/* FAQ Admin Table */
+
+.column-sfkb_featured,
+.column-sfkb_visibility {
+  width: 110px;
+}
+
+.column-sfkb_priority,
+.column-sfkb_order {
+  width: 75px;
+}
+
+@media screen and (max-width: 782px) {
+  .sfkb-meta-field {
+    margin-bottom: 15px;
+  }
+
+  .sfkb-admin-status {
+    font-size: 10px;
+  }
+}

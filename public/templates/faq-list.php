@@ -1,0 +1,304 @@
+
+<?php
+/**
+ * Main FAQ frontend template.
+ *
+ * @package Smart_FAQ_Knowledge_Base
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+?>
+
+<section
+
+    id="<?php echo esc_attr( $instance_id ); ?>"
+
+    class="sfkb sfkb-knowledge-base"
+
+    data-sfkb-root
+
+    data-per-page="<?php echo esc_attr( $per_page ); ?>"
+
+    data-base-categories="<?php echo esc_attr( implode( ',', $category_slugs ) ); ?>"
+
+    data-featured-only="<?php echo $featured_only ? '1' : '0'; ?>"
+
+    data-show-featured="<?php echo $show_featured ? '1' : '0'; ?>"
+
+    data-group-by-category="<?php echo $group_by_category ? '1' : '0'; ?>"
+
+    data-single-open="<?php echo $single_open ? '1' : '0'; ?>"
+
+    data-orderby="<?php echo esc_attr( $orderby ); ?>"
+
+    data-order="<?php echo esc_attr( $order ); ?>"
+
+    aria-busy="false"
+
+>
+
+    <!-- Header -->
+    <header class="sfkb-header">
+
+        <div class="sfkb-header-content">
+
+            <span class="sfkb-eyebrow">
+
+                <?php esc_html_e(
+                    'SMART FAQ KNOWLEDGE BASE',
+                    'smart-faq-knowledge-base'
+                ); ?>
+
+            </span>
+
+            <h2 class="sfkb-main-title">
+
+                <?php echo esc_html( $title ); ?>
+
+            </h2>
+
+            <?php if ( $description ) : ?>
+
+                <p class="sfkb-main-description">
+
+                    <?php echo esc_html( $description ); ?>
+
+                </p>
+
+            <?php endif; ?>
+
+        </div>
+
+    </header>
+
+
+    <!-- Search -->
+    <?php if ( $show_search ) : ?>
+
+        <div class="sfkb-search-wrapper">
+
+            <label
+
+                for="<?php echo esc_attr( $instance_id . '-search' ); ?>"
+
+                class="screen-reader-text"
+
+            >
+
+                <?php esc_html_e(
+                    'Search frequently asked questions',
+                    'smart-faq-knowledge-base'
+                ); ?>
+
+            </label>
+
+            <span
+
+                class="dashicons dashicons-search sfkb-search-icon"
+
+                aria-hidden="true"
+
+            ></span>
+
+            <input
+
+                type="search"
+
+                id="<?php echo esc_attr( $instance_id . '-search' ); ?>"
+
+                class="sfkb-search-input"
+
+                placeholder="<?php esc_attr_e(
+                    'Search your questions...',
+                    'smart-faq-knowledge-base'
+                ); ?>"
+
+                autocomplete="off"
+
+                data-sfkb-search
+
+            />
+
+            <button
+
+                type="button"
+
+                class="sfkb-search-clear"
+
+                aria-label="<?php esc_attr_e(
+                    'Clear search',
+                    'smart-faq-knowledge-base'
+                ); ?>"
+
+                data-sfkb-clear
+
+                hidden
+
+            >
+
+                &times;
+
+            </button>
+
+        </div>
+
+    <?php endif; ?>
+
+
+    <!-- Category Filters -->
+    <?php if ( $show_categories && ! empty( $categories ) ) : ?>
+
+        <nav
+
+            class="sfkb-category-navigation"
+
+            aria-label="<?php esc_attr_e(
+                'FAQ categories',
+                'smart-faq-knowledge-base'
+            ); ?>"
+
+            data-sfkb-filters
+
+        >
+
+            <button
+
+                type="button"
+
+                class="sfkb-category-button is-active"
+
+                data-sfkb-category="all"
+
+                aria-pressed="true"
+
+            >
+
+                <?php esc_html_e(
+                    'All Questions',
+                    'smart-faq-knowledge-base'
+                ); ?>
+
+            </button>
+
+            <?php foreach ( $categories as $category ) : ?>
+
+                <button
+
+                    type="button"
+
+                    class="sfkb-category-button"
+
+                    data-sfkb-category="<?php echo esc_attr( $category->slug ); ?>"
+
+                    aria-pressed="false"
+
+                >
+
+                    <?php echo esc_html( $category->name ); ?>
+
+                </button>
+
+            <?php endforeach; ?>
+
+        </nav>
+
+    <?php endif; ?>
+
+
+    <!-- Result Count -->
+    <p
+
+        class="sfkb-result-count"
+
+        data-sfkb-result-count
+
+        role="status"
+
+        aria-live="polite"
+
+    >
+
+        <?php echo esc_html( $result_count_text ); ?>
+
+    </p>
+
+
+    <!-- Loading -->
+    <div
+
+        class="sfkb-loading"
+
+        data-sfkb-loading
+
+        role="status"
+
+        aria-live="polite"
+
+        hidden
+
+    >
+
+        <span class="sfkb-spinner" aria-hidden="true"></span>
+
+        <span>
+
+            <?php esc_html_e(
+                'Loading questions...',
+                'smart-faq-knowledge-base'
+            ); ?>
+
+        </span>
+
+    </div>
+
+
+    <!-- Error -->
+    <div
+
+        class="sfkb-error"
+
+        data-sfkb-error
+
+        role="alert"
+
+        hidden
+
+    ></div>
+
+
+    <!-- AJAX Results -->
+    <div
+
+        class="sfkb-results"
+
+        data-sfkb-results
+
+        aria-live="polite"
+
+    >
+
+        <?php
+        // Generated by our own FAQ result templates.
+        echo $results_html;
+        ?>
+
+    </div>
+
+
+    <!-- Pagination -->
+    <div
+
+        class="sfkb-pagination-wrapper"
+
+        data-sfkb-pagination
+
+    >
+
+        <?php echo $pagination_html; ?>
+
+    </div>
+
+</section>

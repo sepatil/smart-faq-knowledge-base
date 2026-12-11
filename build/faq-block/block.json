@@ -1,0 +1,90 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "smart-faq-knowledge-base/faqs",
+  "version": "1.1.0",
+  "title": "Smart FAQ Knowledge Base",
+  "category": "widgets",
+  "icon": "editor-help",
+  "description": "Display a searchable and filterable FAQ knowledge base.",
+  "keywords": [
+    "faq",
+    "questions",
+    "answers",
+    "knowledge base",
+    "help center"
+  ],
+  "textdomain": "smart-faq-knowledge-base",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Frequently Asked Questions"
+    },
+    "description": {
+      "type": "string",
+      "default": "Find answers to common questions."
+    },
+    "category": {
+      "type": "string",
+      "default": ""
+    },
+    "perPage": {
+      "type": "number",
+      "default": 10
+    },
+    "showSearch": {
+      "type": "boolean",
+      "default": true
+    },
+    "showCategories": {
+      "type": "boolean",
+      "default": true
+    },
+    "showFeatured": {
+      "type": "boolean",
+      "default": true
+    },
+    "featuredOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "groupByCategory": {
+      "type": "boolean",
+      "default": false
+    },
+    "singleOpen": {
+      "type": "boolean",
+      "default": true
+    },
+    "orderby": {
+      "type": "string",
+      "default": "priority"
+    },
+    "order": {
+      "type": "string",
+      "default": "ASC"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#176b78"
+    },
+    "titleFontSize": {
+      "type": "string",
+      "default": "medium"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

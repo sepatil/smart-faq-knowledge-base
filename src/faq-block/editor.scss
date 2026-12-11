@@ -1,0 +1,88 @@
+/* Smart FAQ Gutenberg Editor */
+
+.sfkb-editor-block {
+  width: 100%;
+  padding: 15px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.sfkb-editor-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+}
+
+.sfkb-editor-preview-header strong {
+  font-weight: 700;
+}
+
+.sfkb-editor-preview-header span {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sfkb-editor-control-label {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sfkb-editor-block .components-server-side-render {
+  width: 100%;
+}
+
+.sfkb-editor-block .components-placeholder {
+  min-height: 180px;
+}
+
+.sfkb-editor-block .sfkb {
+  margin: 10px auto;
+}
+
+.sfkb-editor-block .sfkb-main-title {
+  font-size: 26px;
+}
+
+@media (max-width: 600px) {
+  .sfkb-editor-block {
+    padding: 9px;
+  }
+
+  .sfkb-editor-preview-header {
+    flex-wrap: wrap;
+  }
+}
+/* Gutenberg preview */
+
+.sfkb-editor-block .sfkb {
+  margin: 15px auto;
+}
+
+.sfkb-editor-block .sfkb-answer {
+  display: none;
+}
+
+.sfkb-editor-block .sfkb-question {
+  cursor: default;
+}
+
+.sfkb-editor-block .sfkb-main-title {
+  margin-top: 0;
+}
+
+.sfkb-editor-block .sfkb-results {
+  min-height: 0;
+}
