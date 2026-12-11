@@ -1,4 +1,7 @@
 <?php
+/**
+ * PLugin activation functionality.
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
