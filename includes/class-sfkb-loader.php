@@ -1,8 +1,3 @@
-/**
- * Plugin loader.
- *
- * @package Smart_FAQ_Knowledge_Base
- */
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
